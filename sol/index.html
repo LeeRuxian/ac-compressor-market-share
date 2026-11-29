@@ -120,8 +120,8 @@ h3[id],h4[id]{scroll-margin-top:24px;scroll-behavior:smooth}
 </div>
 
 <div style="display:flex;gap:6px;margin:12px 0 0;flex-wrap:wrap">
-  <button class="navtab active" data-pg="overview" onclick="document.getElementById('g1').scrollIntoView({behavior:'smooth'})">📊 周报总览</button>
-  <button class="navtab" data-pg="inv" onclick="document.getElementById('g8').scrollIntoView({behavior:'smooth'})">📦 库存监控</button>
+  <button class="navtab active" data-pg="overview" onclick="document.getElementById('g1').scrollIntoView({block:'start'})">📊 周报总览</button>
+  <button class="navtab" data-pg="inv" onclick="document.getElementById('g8').scrollIntoView({block:'start'})">📦 库存监控</button>
 </div>
 
 <div class="page page-overview">
@@ -1596,14 +1596,26 @@ renderAdZoneSol();
       if(r.top<=y)cur=ts[i].id;}
     links.forEach(function(a){a.classList.toggle('active',a.dataset.t===cur);});}
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
-  links.forEach(function(a){a.addEventListener('click',function(e){
-    e.preventDefault();var t=document.getElementById(a.dataset.t);
-    if(t){ t.scrollIntoView({behavior:'smooth',block:'start'});
-      // 二次校正：等图表渲染完再滚一次
-      setTimeout(function(){ t.scrollIntoView({behavior:'smooth',block:'start'}); }, 320);
-    }
-    links.forEach(function(x){x.classList.remove('active');}); a.classList.add('active');
-  });});
+  links.forEach(function(a){
+    a.setAttribute('href','#'+a.dataset.t);   // 原生锚点兜底
+    a.addEventListener('click',function(e){
+      e.preventDefault();
+      var t=document.getElementById(a.dataset.t);
+      if(t){
+        // 即时跳转（不用 smooth：长页面 + 图表渲染时 smooth 容易被中断）
+        try{ location.hash=a.dataset.t; }catch(err){}
+        var y=t.getBoundingClientRect().top+window.pageYOffset-24;
+        window.scrollTo(0,y);
+        // 300ms 后校正一次（echarts 渲染改变高度）
+        setTimeout(function(){
+          var y2=t.getBoundingClientRect().top+window.pageYOffset-24;
+          window.scrollTo(0,y2);
+        },300);
+      }
+      links.forEach(function(x){x.classList.remove('active');});
+      a.classList.add('active');
+    });
+  });
 })();
 </script></body>
 </html>
