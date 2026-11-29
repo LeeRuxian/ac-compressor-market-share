@@ -104,7 +104,7 @@ table th{background:var(--blue);color:#fff;white-space:nowrap;font-size:12px;}
 #nav-toggle.hide{left:0}
 body{padding-left:190px !important;transition:padding-left .22s ease}
 body.nav-hidden{padding-left:0 !important}
-h3[id],h4[id]{scroll-margin-top:18px}
+h3[id],h4[id]{scroll-margin-top:24px;scroll-behavior:smooth}
 </style></head>
 <body><nav id="side-nav"><div class="nav-hd">📑 板块导航</div><div class="nav-list"><a href="#g1" class="nav-a" data-t="g1">📊 周报总览</a><a href="#g2" class="nav-a" data-t="g2">📋 整体明细</a><a href="#g3" class="nav-a" data-t="g3">🆕 新老品周环比</a><a href="#g4" class="nav-a" data-t="g4">📢 广告分析</a><a href="#g5" class="nav-a" data-t="g5">💰 利润费率</a><a href="#g6" class="nav-a" data-t="g6">📊 市占分析</a><a href="#g7" class="nav-a" data-t="g7">⭐ 重点链接监控</a><a href="#g8" class="nav-a" data-t="g8">📦 库存监控</a></div></nav><button id="nav-toggle">◀</button>
 <div class="sidenav" id="sidenav"><div class="brand">⚙️ 电磁阀<br><span style="font-size:10px;color:#7f9bb8">202646</span></div></div>
@@ -1591,13 +1591,19 @@ renderAdZoneSol();
   setHide(sv==='1');
   tg.addEventListener('click',function(){setHide(!nav.classList.contains('hide'));});
   var ts=links.map(function(a){return document.getElementById(a.dataset.t);}).filter(Boolean);
-  function onScroll(){var y=window.scrollY+120,cur=null;
-    for(var i=0;i<ts.length;i++){if(ts[i].offsetTop<=y)cur=ts[i].id;}
+  function onScroll(){var y=140,cur=null;
+    for(var i=0;i<ts.length;i++){var r=ts[i].getBoundingClientRect();
+      if(r.top<=y)cur=ts[i].id;}
     links.forEach(function(a){a.classList.toggle('active',a.dataset.t===cur);});}
   window.addEventListener('scroll',onScroll,{passive:true});onScroll();
   links.forEach(function(a){a.addEventListener('click',function(e){
     e.preventDefault();var t=document.getElementById(a.dataset.t);
-    if(t)window.scrollTo({top:t.offsetTop-16,behavior:'smooth'});});});
+    if(t){ t.scrollIntoView({behavior:'smooth',block:'start'});
+      // 二次校正：等图表渲染完再滚一次
+      setTimeout(function(){ t.scrollIntoView({behavior:'smooth',block:'start'}); }, 320);
+    }
+    links.forEach(function(x){x.classList.remove('active');}); a.classList.add('active');
+  });});
 })();
 </script></body>
 </html>
