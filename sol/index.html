@@ -76,18 +76,6 @@ table th{background:var(--blue);color:#fff;white-space:nowrap;font-size:12px;}
 </style>
 
 <style>
-/* KPI 分层：改善=绿 / 恶化=红 / 预警=橙 / 中性=蓝 */
-.kpi{border-top-width:4px !important;transition:box-shadow .18s}
-.kpi:hover{box-shadow:0 4px 14px rgba(31,78,121,.16)}
-.kpi.good{border-top-color:#2e9e5b !important;background:linear-gradient(180deg,#f2fbf5 0%,#fff 42%) !important}
-.kpi.bad{border-top-color:#e05252 !important;background:linear-gradient(180deg,#fdf3f3 0%,#fff 42%) !important}
-.kpi.warn{border-top-color:#e8a33d !important;background:linear-gradient(180deg,#fffaf0 0%,#fff 42%) !important}
-.kpi.good .value{color:#1f7a45 !important}
-.kpi.bad .value{color:#b83232 !important}
-.kpi.warn .value{color:#a86a12 !important}
-</style>
-
-<style>
 #side-nav{position:fixed;left:0;top:0;bottom:0;width:192px;background:#1F4E79;color:#fff;
  overflow-y:auto;z-index:9999;padding:16px 0 24px;box-shadow:2px 0 12px rgba(0,0,0,.18);
  transition:transform .22s ease;font-family:'Microsoft YaHei',sans-serif}
@@ -112,7 +100,7 @@ h3[id]{scroll-margin-top:16px}
 <body>
 <nav id="side-nav">
   <div class="nav-hd">📑 快速导航</div>
-  <div class="nav-list"><a href="#sec-1" class="nav-a" data-t="sec-1">📌 本周结论</a><a href="#sec-2" class="nav-a" data-t="sec-2">📈 销量/销售额趋势</a><a href="#sec-3" class="nav-a" data-t="sec-3">📋 整体明细(22列)</a><a href="#sec-4" class="nav-a" data-t="sec-4">💰 利润费率</a><a href="#sec-5" class="nav-a" data-t="sec-5">📢 广告分析</a><a href="#sec-6" class="nav-a" data-t="sec-6">📦 库存监控</a><a href="#sec-7" class="nav-a" data-t="sec-7">🏷️ 分品牌明细</a></div>
+  <div class="nav-list"><a href="#sec-1" class="nav-a" data-t="sec-1">📌 本周结论</a><a href="#sec-2" class="nav-a" data-t="sec-2">📈 销量/销售额趋势</a><a href="#sec-3" class="nav-a" data-t="sec-3">📋 整体明细(22列)</a><a href="#sec-4" class="nav-a" data-t="sec-4">💰 利润费率</a><a href="#sec-5" class="nav-a" data-t="sec-5">📢 广告分析</a><a href="#sec-6" class="nav-a" data-t="sec-6">📦 库存监控</a></div>
 </nav>
 <button id="nav-toggle" title="收起/展开">◀</button>
 
@@ -336,14 +324,7 @@ function renderAdZoneSol(){
   const pct = v => (v===null||v===undefined)?'-':(Number(v).toFixed(2)+'%');
   if(!Z){ const o=document.getElementById('ad-table'); if(o) o.innerText='(广告数据未采集)'; return; }
   const rows = Z.weeks;
-  let h = '
-<h3 id="sec-7" class="sec-t">🏷️ 分品牌（店铺）明细 · 202647</h3>
-<div class="card" style="padding:0;border-radius:0 0 13px 13px">
-<div class="note"><b>口径</b>：按店铺归属品牌（US19=KAX / US22=PHILTOP / US8=ZonCar / VC1=KAX-VC）。
-毛利率 <span style="color:#2e9e5b">≥20pct 绿</span> / <span style="color:#e8a33d">10-20pct 橙</span> / <span style="color:#e05252">&lt;10pct 红</span>。</div>
-<div style="overflow-x:auto"><table><thead><tr><th>店铺·品牌</th><th>销量</th><th>销售额</th><th>客单价</th><th>流量</th><th>CVR</th><th>广告花费</th><th>广告单</th><th>ACOS</th><th>广告CVR</th><th>自然单</th><th>退款</th><th>毛利率</th></tr></thead><tbody><tr><td style="text-align:left;font-weight:600">KAX（US19）</td><td>221</td><td>¥34,428</td><td>¥156</td><td>1,198</td><td>18.45%</td><td>¥1,035</td><td>61</td><td>10.5%</td><td>16.80%</td><td>160</td><td>18</td><td style="color:#2e9e5b;font-weight:700">29.73%</td></tr><tr><td style="text-align:left;font-weight:600">PHILTOP（US22）</td><td>89</td><td>¥13,194</td><td>¥148</td><td>624</td><td>14.26%</td><td>¥386</td><td>33</td><td>6.6%</td><td>26.61%</td><td>56</td><td>12</td><td style="color:#2e9e5b;font-weight:700">20.31%</td></tr><tr><td style="text-align:left;font-weight:600">ZonCar（US8）</td><td>2</td><td>¥335</td><td>¥168</td><td>25</td><td>8.00%</td><td>¥0</td><td>0</td><td>0.0%</td><td>0.00%</td><td>2</td><td>0</td><td style="color:#2e9e5b;font-weight:700">46.64%</td></tr><tr style="background:#eef4fb;font-weight:700"><td style="text-align:left">合计</td><td>312</td><td>¥47,957</td><td>¥154</td><td>1,847</td><td>16.89%</td><td>¥1,421</td><td>94</td><td>9.1%</td><td>19.30%</td><td>218</td><td>30</td><td style="color:#1F4E79">27.26%</td></tr></tbody></table></div>
-</div>
-<table><tr><th>周</th><th>曝光</th><th>点击</th><th>CTR</th><th>CPC</th><th>广告花费</th><th>ACOS</th><th>广告CVR<br><small>广告SKU销量/点击</small></th><th>广告单</th></tr>';
+  let h = '<table><tr><th>周</th><th>曝光</th><th>点击</th><th>CTR</th><th>CPC</th><th>广告花费</th><th>ACOS</th><th>广告CVR<br><small>广告SKU销量/点击</small></th><th>广告单</th></tr>';
   for(const r of rows){
     h += `<tr><td>${r.week}</td><td>${r.imps.toLocaleString()}</td><td>${r.clicks.toLocaleString()}</td><td>${pct(r.ctr)}</td><td>$${r.cpc}</td><td>${money(r.spend)}</td><td>${pct(r.acos)}</td><td>${pct(r.cvr)}</td><td>${r.orders}</td></tr>`;
   }
@@ -1567,24 +1548,6 @@ renderAdZoneSol();
   else window.addEventListener('load', function(){ setTimeout(boot,150); });
 })();
 
-</script>
-
-<script>
-(function(){
-  // 按周环比文本自动给 KPI 卡分层
-  var BAD_WORDS = ['▲','涨','上升','恶化'];
-  document.querySelectorAll('.kpi').forEach(function(k){
-    var sub = k.querySelector('.sub, .delta, small, .chg') || k.querySelector('div:last-child');
-    var t = (sub ? sub.innerText : k.innerText) || '';
-    var isGoodDown = /ACOS|CPC|退款|费率|花费/.test(k.innerText);
-    var up = /▲|\+/.test(t), down = /▼|-/.test(t);
-    var cls = '';
-    if(isGoodDown){ if(down) cls='good'; else if(up) cls='bad'; }
-    else { if(up) cls='good'; else if(down) cls='bad'; }
-    if(!cls) return;
-    k.classList.add(cls);
-  });
-})();
 </script>
 
 <script>
