@@ -120,8 +120,8 @@ h3[id],h4[id]{scroll-margin-top:18px}
 </div>
 
 <div style="display:flex;gap:6px;margin:12px 0 0;flex-wrap:wrap">
-  <button class="navtab active" data-pg="overview" onclick="showCh('overview')">📊 周报总览</button>
-  <button class="navtab" data-pg="inv" onclick="showCh('inv')">📦 库存监控</button>
+  <button class="navtab active" data-pg="overview" onclick="document.getElementById('g1').scrollIntoView({behavior:'smooth'})">📊 周报总览</button>
+  <button class="navtab" data-pg="inv" onclick="document.getElementById('g8').scrollIntoView({behavior:'smooth'})">📦 库存监控</button>
 </div>
 
 <div class="page page-overview">
@@ -175,7 +175,7 @@ h3[id],h4[id]{scroll-margin-top:18px}
 <!-- ===== 库存监控 tab ===== -->
 </div>
 
-<div class="page page-inv" style="display:none">
+<div class="page page-inv">
 <div class="card" style="background:var(--card);border-radius:10px;padding:14px 16px;box-shadow:0 2px 6px rgba(0,0,0,.06);margin-bottom:16px;"><h3 id="g2" class="sec-t">🏷️ 品牌维度周环比（KAX / PHILTOP · 5 周 · 22 列）</h3>
 <div class="card" style="padding:0;border-radius:0 0 13px 13px">
 <div class="note"><b>口径</b>：与「整体明细」同字段，按品牌拆分（数据源 BI）。ZonCar 体量仅 1-6 单/周且无广告，不单列。
@@ -709,8 +709,8 @@ window.renderNewMon = renderNewMon;  // 供nm-risk筛选下拉onchange调用
 renderTrendCharts();
 
 window.showCh = function(t){
-  document.querySelectorAll('.page-overview').forEach(d=>d.style.display = (t==='overview')?'':'none');
-  document.querySelectorAll('.page-inv').forEach(d=>d.style.display = (t==='inv')?'':'none');
+  document.querySelectorAll('.page-overview').forEach(d=>d.style.display='');
+  document.querySelectorAll('.page-inv').forEach(d=>d.style.display='');
   document.querySelectorAll('.navtab').forEach(b=>b.classList.toggle('active', b.dataset.pg===t));
   if(t==='inv' && typeof renderInvTrend==='function') renderInvTrend();
   if(t==='inv' && !c7Done && typeof renderC7Inv==='function') renderC7Inv();
