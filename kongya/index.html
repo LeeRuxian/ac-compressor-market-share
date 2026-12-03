@@ -45,6 +45,25 @@ tr:nth-child(even) td{background:#f7f9fc;}
 .notes b{color:#333;}
 @media(max-width:1100px){.kpis{grid-template-columns:repeat(2,1fr);}.grid{grid-template-columns:1fr;}}
 </style>
+
+<style id="mynote-css">
+#mynote-wrap{margin:14px 0 18px;border:1px solid #d8e0ea;border-radius:10px;background:#fbfcfe;overflow:hidden}
+#mynote-wrap .mn-hd{display:flex;align-items:center;gap:10px;padding:9px 14px;background:linear-gradient(90deg,#eef4fb,#f7fafd);border-bottom:1px solid #e3eaf3;flex-wrap:wrap}
+#mynote-wrap .mn-t{font-weight:800;font-size:13.5px;color:#1a3b6d}
+#mynote-wrap .mn-tip{font-size:11.5px;color:#8a94a6}
+#mynote-wrap .mn-btns{margin-left:auto;display:flex;gap:7px}
+#mynote-wrap button{font-size:12px;padding:4px 11px;border-radius:6px;border:1px solid #cfdaea;background:#fff;color:#2b4d7d;cursor:pointer;font-weight:600}
+#mynote-wrap button:hover{background:#eef4fb;border-color:#9db8da}
+#mynote-wrap button.pri{background:#1a3b6d;color:#fff;border-color:#1a3b6d}
+#mynote-wrap button.pri:hover{background:#26518f}
+#mynote-wrap button.warn{color:#c0392b;border-color:#e8c0c0}
+#mynote-wrap button.warn:hover{background:#fdf3f3}
+#mynote-body{padding:0}
+#mynote-ta{width:100%;min-height:92px;border:0;outline:0;resize:vertical;padding:12px 14px;font-size:13px;line-height:1.85;font-family:inherit;background:#fff;color:#232b38;box-sizing:border-box}
+#mynote-ta::placeholder{color:#a8b2c2}
+#mynote-ft{padding:6px 14px 9px;font-size:11px;color:#98a2b3;display:flex;gap:14px;flex-wrap:wrap;border-top:1px dashed #e6ecf4}
+#mynote-saved{color:#0a8f4d;font-weight:700}
+</style>
 </head>
 <body>
 <style>
@@ -73,7 +92,70 @@ tr:nth-child(even) td{background:#f7f9fc;}
   <div>
     <h1>📊 空压 · 翻新AC Compressor 周报面板</h1>
     <div class="sub">202647周（2026-11-08~11-14，周日-周六）｜ 数据源：SmartBI MCP 直连拉取（2026-11-17，周结束后）｜ 口径：翻新空调压缩机品类（空压）</div>
+  
+<div id="mynote-wrap">
+  <div class="mn-hd">
+    <span class="mn-t">📝 我的补充（自填区）</span>
+    <span class="mn-tip">自动保存到本机浏览器 · 换电脑/清缓存会丢，重要内容点「导出」备份</span>
+    <span class="mn-btns">
+      <button class="pri" onclick="mnSave()">保存</button>
+      <button onclick="mnExport()">导出 .txt</button>
+      <button onclick="mnCopy()">复制</button>
+      <button class="warn" onclick="mnClear()">清空</button>
+    </span>
   </div>
+  <div id="mynote-body">
+    <textarea id="mynote-ta" placeholder="在这里写你的补充：本周判断、下周动作、要盯的ASIN、给上级的说明…（输入 1 秒后自动保存）"></textarea>
+  </div>
+  <div id="mynote-ft">
+    <span>字数：<b id="mynote-cnt">0</b></span>
+    <span id="mynote-saved"></span>
+    <span>Key：<code id="mynote-key"></code></span>
+  </div>
+</div>
+<script>
+(function(){
+  var KEY = 'MYNOTE::' + ('KY_202648');
+  document.getElementById('mynote-key').textContent = KEY;
+  var ta = document.getElementById('mynote-ta');
+  var cnt = document.getElementById('mynote-cnt');
+  var sv = document.getElementById('mynote-saved');
+  var t = null;
+  function upd(){ cnt.textContent = ta.value.length; }
+  try { var v = localStorage.getItem(KEY); if (v) { ta.value = v; } } catch(e) {}
+  upd();
+  function save(silent){
+    try {
+      localStorage.setItem(KEY, ta.value);
+      var d = new Date();
+      sv.textContent = '✓ 已保存 ' + ('0'+d.getHours()).slice(-2) + ':' + ('0'+d.getMinutes()).slice(-2) + ':' + ('0'+d.getSeconds()).slice(-2);
+      if(!silent) setTimeout(function(){ sv.textContent = ''; }, 2500);
+    } catch(e) { sv.textContent = '⚠ 保存失败（浏览器禁用了本地存储）'; }
+  }
+  window.mnSave = function(){ save(false); };
+  ta.addEventListener('input', function(){ upd(); clearTimeout(t); t = setTimeout(function(){ save(true); }, 1000); });
+  window.mnExport = function(){
+    var name = (document.title||'note').replace(/[\\/:*?"<>|]/g,'_');
+    var blob = new Blob(['# ' + document.title + '\n# 导出时间：' + new Date().toLocaleString() + '\n\n' + ta.value], {type:'text/plain;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name + '_我的补充.txt';
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 3000);
+  };
+  window.mnCopy = function(){
+    ta.select(); ta.setSelectionRange(0, 999999);
+    try { document.execCommand('copy'); sv.textContent = '✓ 已复制'; setTimeout(function(){ sv.textContent=''; }, 2000); }
+    catch(e) { sv.textContent = '⚠ 复制失败，请手动 Ctrl+C'; }
+  };
+  window.mnClear = function(){
+    if(!ta.value){ return; }
+    if(!confirm('确定清空「我的补充」？清空后需重新输入，无法撤销。')) return;
+    ta.value = ''; upd(); save(false);
+  };
+})();
+</script>
+</div>
   <div style="text-align:right">
     <div class="tag">运营分析口径 · 前台销量</div>
     <div class="tag" style="margin-top:6px">渠道/损益口径 · 出库销量</div>

@@ -43,6 +43,25 @@ tbody tr:hover td{background:#f8fafd}
 .scroll{max-height:520px;overflow:auto}
 input.mv{width:100%;padding:5px 8px;border:1px solid #ccc;border-radius:5px;font-size:12px}
 </style>
+
+<style id="mynote-css">
+#mynote-wrap{margin:14px 0 18px;border:1px solid #d8e0ea;border-radius:10px;background:#fbfcfe;overflow:hidden}
+#mynote-wrap .mn-hd{display:flex;align-items:center;gap:10px;padding:9px 14px;background:linear-gradient(90deg,#eef4fb,#f7fafd);border-bottom:1px solid #e3eaf3;flex-wrap:wrap}
+#mynote-wrap .mn-t{font-weight:800;font-size:13.5px;color:#1a3b6d}
+#mynote-wrap .mn-tip{font-size:11.5px;color:#8a94a6}
+#mynote-wrap .mn-btns{margin-left:auto;display:flex;gap:7px}
+#mynote-wrap button{font-size:12px;padding:4px 11px;border-radius:6px;border:1px solid #cfdaea;background:#fff;color:#2b4d7d;cursor:pointer;font-weight:600}
+#mynote-wrap button:hover{background:#eef4fb;border-color:#9db8da}
+#mynote-wrap button.pri{background:#1a3b6d;color:#fff;border-color:#1a3b6d}
+#mynote-wrap button.pri:hover{background:#26518f}
+#mynote-wrap button.warn{color:#c0392b;border-color:#e8c0c0}
+#mynote-wrap button.warn:hover{background:#fdf3f3}
+#mynote-body{padding:0}
+#mynote-ta{width:100%;min-height:92px;border:0;outline:0;resize:vertical;padding:12px 14px;font-size:13px;line-height:1.85;font-family:inherit;background:#fff;color:#232b38;box-sizing:border-box}
+#mynote-ta::placeholder{color:#a8b2c2}
+#mynote-ft{padding:6px 14px 9px;font-size:11px;color:#98a2b3;display:flex;gap:14px;flex-wrap:wrap;border-top:1px dashed #e6ecf4}
+#mynote-saved{color:#0a8f4d;font-weight:700}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -50,7 +69,70 @@ input.mv{width:100%;padding:5px 8px;border:1px solid #ccc;border-radius:5px;font
   <h1>🚗 车灯总成（KAX · VC店铺）周报面板 202648</h1>
   <div class="sub">2026-11-01~10-31（周日-周六）｜76个商编 · 大灯70 / 尾灯4 / 雾灯4｜数据源：SmartBI MCP + 《车灯总成.xlsx》进销存｜广告：领星MCP（VC · 车灯总成 · 李汝娴）</div>
 
-  <div class="kpis"><div class="kpi"><div class="kl">本周销量</div><div class="kv">57 单</div><div class="ks"><span style="color:#C00000;font-weight:600">▲ 14.0%</span> 自然26 + 广告31</div></div><div class="kpi"><div class="kl">本周销售额</div><div class="kv">¥34,851</div><div class="ks"><span style="color:#C00000;font-weight:600">▲ 9.4%</span> 均价¥611</div></div><div class="kpi"><div class="kl">流量(Sessions)</div><div class="kv">1,920.0</div><div class="ks"><span style="color:#C00000;font-weight:600">▲ 2.8%</span> 展示76,024.005769</div></div><div class="kpi"><div class="kl">转化率</div><div class="kv">2.97%</div><div class="ks"> 上周 2.68%</div></div><div class="kpi"><div class="kl">广告ACOS</div><div class="kv">16.33%</div><div class="ks"> 花费¥3,117</div></div><div class="kpi"><div class="kl">广告花费</div><div class="kv">¥3,117</div><div class="ks"><span style="color:#C00000;font-weight:600">▲ 21.4%</span> 广告单31</div></div></div>
+  
+<div id="mynote-wrap">
+  <div class="mn-hd">
+    <span class="mn-t">📝 我的补充（自填区）</span>
+    <span class="mn-tip">自动保存到本机浏览器 · 换电脑/清缓存会丢，重要内容点「导出」备份</span>
+    <span class="mn-btns">
+      <button class="pri" onclick="mnSave()">保存</button>
+      <button onclick="mnExport()">导出 .txt</button>
+      <button onclick="mnCopy()">复制</button>
+      <button class="warn" onclick="mnClear()">清空</button>
+    </span>
+  </div>
+  <div id="mynote-body">
+    <textarea id="mynote-ta" placeholder="在这里写你的补充：本周判断、下周动作、要盯的ASIN、给上级的说明…（输入 1 秒后自动保存）"></textarea>
+  </div>
+  <div id="mynote-ft">
+    <span>字数：<b id="mynote-cnt">0</b></span>
+    <span id="mynote-saved"></span>
+    <span>Key：<code id="mynote-key"></code></span>
+  </div>
+</div>
+<script>
+(function(){
+  var KEY = 'MYNOTE::' + ('LIGHT_202648');
+  document.getElementById('mynote-key').textContent = KEY;
+  var ta = document.getElementById('mynote-ta');
+  var cnt = document.getElementById('mynote-cnt');
+  var sv = document.getElementById('mynote-saved');
+  var t = null;
+  function upd(){ cnt.textContent = ta.value.length; }
+  try { var v = localStorage.getItem(KEY); if (v) { ta.value = v; } } catch(e) {}
+  upd();
+  function save(silent){
+    try {
+      localStorage.setItem(KEY, ta.value);
+      var d = new Date();
+      sv.textContent = '✓ 已保存 ' + ('0'+d.getHours()).slice(-2) + ':' + ('0'+d.getMinutes()).slice(-2) + ':' + ('0'+d.getSeconds()).slice(-2);
+      if(!silent) setTimeout(function(){ sv.textContent = ''; }, 2500);
+    } catch(e) { sv.textContent = '⚠ 保存失败（浏览器禁用了本地存储）'; }
+  }
+  window.mnSave = function(){ save(false); };
+  ta.addEventListener('input', function(){ upd(); clearTimeout(t); t = setTimeout(function(){ save(true); }, 1000); });
+  window.mnExport = function(){
+    var name = (document.title||'note').replace(/[\\/:*?"<>|]/g,'_');
+    var blob = new Blob(['# ' + document.title + '\n# 导出时间：' + new Date().toLocaleString() + '\n\n' + ta.value], {type:'text/plain;charset=utf-8'});
+    var a = document.createElement('a');
+    a.href = URL.createObjectURL(blob);
+    a.download = name + '_我的补充.txt';
+    a.click();
+    setTimeout(function(){ URL.revokeObjectURL(a.href); }, 3000);
+  };
+  window.mnCopy = function(){
+    ta.select(); ta.setSelectionRange(0, 999999);
+    try { document.execCommand('copy'); sv.textContent = '✓ 已复制'; setTimeout(function(){ sv.textContent=''; }, 2000); }
+    catch(e) { sv.textContent = '⚠ 复制失败，请手动 Ctrl+C'; }
+  };
+  window.mnClear = function(){
+    if(!ta.value){ return; }
+    if(!confirm('确定清空「我的补充」？清空后需重新输入，无法撤销。')) return;
+    ta.value = ''; upd(); save(false);
+  };
+})();
+</script>
+<div class="kpis"><div class="kpi"><div class="kl">本周销量</div><div class="kv">57 单</div><div class="ks"><span style="color:#C00000;font-weight:600">▲ 14.0%</span> 自然26 + 广告31</div></div><div class="kpi"><div class="kl">本周销售额</div><div class="kv">¥34,851</div><div class="ks"><span style="color:#C00000;font-weight:600">▲ 9.4%</span> 均价¥611</div></div><div class="kpi"><div class="kl">流量(Sessions)</div><div class="kv">1,920.0</div><div class="ks"><span style="color:#C00000;font-weight:600">▲ 2.8%</span> 展示76,024.005769</div></div><div class="kpi"><div class="kl">转化率</div><div class="kv">2.97%</div><div class="ks"> 上周 2.68%</div></div><div class="kpi"><div class="kl">广告ACOS</div><div class="kv">16.33%</div><div class="ks"> 花费¥3,117</div></div><div class="kpi"><div class="kl">广告花费</div><div class="kv">¥3,117</div><div class="ks"><span style="color:#C00000;font-weight:600">▲ 21.4%</span> 广告单31</div></div></div>
 
   <div class="card">
     <h3>📌 本周结论（202648 vs 202647）</h3>
