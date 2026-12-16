@@ -152,71 +152,10 @@ input.mv{width:100%;padding:5px 8px;border:1px solid #ccc;border-radius:5px;font
 
   <div class="card">
     <h3>📌 本周结论（202650 vs 202649）</h3>
-<div id="wowd-wrap">
-  <div class="wd-hd">📐 单周归因拆解（vs 上周 · 自动计算）<span class="wd-sub">按 4 个视角拆 · 百分比合计=100%</span></div>
-  <div id="wowd-body"></div>
+<div id="wowd-wrap"><div class="wd-hd">📐 单周归因拆解（202649→202650）<span class="wd-sub">4 个视角 · 占净降幅百分比</span></div><div id="wowd-body"><table><thead><tr><th>视角 / 因子</th><th style="text-align:right">上周 → 本周</th><th style="text-align:right">影响(单)</th><th style="text-align:right">占净降幅</th><th>占比</th></tr></thead><tbody><tr style="background:#fff8e1"><td><b>销量变化</b></td><td class="n"><b>76 → 83</b></td><td class="n pos"><b>+7.0</b></td><td class="n"><b>100%</b></td><td></td></tr><tr><td colspan="5" class="sec" style="background:#f0f6ff;color:#1a3b6d">① 订单来源（互斥 · 合计 100%）</td></tr><tr><td>　<b>广告单</b></td><td class="n">19 → 18</td><td class="n neg">-1.0</td><td class="n neg">-14.3%</td><td><span class="bar" style="width:8px;background:#e05b5b"></span></td></tr><tr><td>　自然单</td><td class="n">57 → 65</td><td class="n pos">+8.0</td><td class="n pos">+114.3%</td><td><span class="bar" style="width:60px;background:#2eab63"></span></td></tr><tr><td colspan="5" class="sec">② 广告单 -1 内部（花费 vs CPA）</td></tr><tr><td>　<b>花费效应</b> ¥2223→¥2309（3.9%）</td><td class="n"></td><td class="n pos">+0.7</td><td class="n pos">+10.5%</td><td><span class="bar" style="width:6px;background:#2eab63"></span></td></tr><tr><td>　CPA 效应 ¥116.99→¥128.28</td><td class="n"></td><td class="n pos">-1.7</td><td class="n pos">-24.8%</td><td><span class="bar" style="width:14px;background:#2eab63"></span></td></tr><tr><td colspan="5" class="sec">③ 流量 × 转化（数学分解 · 正负抵消）</td></tr><tr><td>　<b>流量效应</b> 2820→2787（-1.2%）</td><td class="n"></td><td class="n neg">-0.9</td><td class="n neg">-12.7%</td><td><span class="bar" style="width:7px;background:#e05b5b"></span></td></tr><tr><td>　转化效应 2.70%→2.98%（+0.28pct）</td><td class="n"></td><td class="n neg">+7.9</td><td class="n neg">+112.7%</td><td><span class="bar" style="width:60px;background:#e05b5b"></span></td></tr><tr><td colspan="5" class="sec">④ 流量 -33 内部（广告点击 vs 自然流量）</td></tr><tr><td>　广告点击</td><td class="n">507 → 532</td><td class="n neg">+24.9</td><td class="n neg">-75.6%</td><td><span class="bar" style="width:42px;background:#e05b5b"></span></td></tr><tr><td>　自然流量</td><td class="n">2312 → 2255</td><td class="n neg">-57.9</td><td class="n neg">+175.6%</td><td><span class="bar" style="width:60px;background:#e05b5b"></span></td></tr></tbody></table></div><div class="note">口径：① 订单来源视角互斥（广告单+自然单=销量，合计100%）；② 广告单内部=花费效应+CPA效应；③ 流量×转化=数学分解（会超100%，因正负抵消，净值=100%）；④ 流量内部=广告点击+自然流量。</div></div><div id="wowd-body"></div>
   <div class="note">口径：① 订单来源视角互斥（广告单+自然单=销量）；② 广告单内部=花费效应+CPA效应；③ 流量×转化=数学分解（会超100%，正负抵消）；④ 流量内部=广告点击+自然流量。</div>
 </div>
-<script>
-(function(){
-  function initWOWD(){
-  var PP = window.__P__ || (typeof P!=='undefined' ? P : null); var O = PP && PP.overall ? PP.overall : null; if(!O) return;
-  function pick(){
-    if (O.sales_qty) return {q:O.sales_qty, tr:O.traffic, ad:O.ad_qty, nat:O.natural_qty, sp:O.ad_spend, cl:O.clicks};
-    if (O.q) return {q:O.q, tr:O.tr, ad:O.adq, nat:O.nat, sp:O.sp, cl:O.cl};
-    return null;
-  }
-  var F = pick(); if(!F || !F.q || F.q.length<2) return;
-  var N = F.q.length, i = N-1, a = i-1;
-  var q0=F.q[a], q1=F.q[i], dq=q1-q0;
-  if(!dq) return;
-  var t0=F.tr[a], t1=F.tr[i], ad0=F.ad[a], ad1=F.ad[i], n0=F.nat[a], n1=F.nat[i];
-  var sp0=F.sp[a], sp1=F.sp[i];
-  var cl0=(F.cl||[])[a]||0, cl1=(F.cl||[])[i]||0;
-  var cvr0 = t0? q0/t0*100 : 0, cvr1 = t1? q1/t1*100 : 0;
-  var flowEff = (t1-t0)*cvr0/100;
-  var convEff = t1*(cvr1-cvr0)/100;
-  var cpa0 = ad0? sp0/ad0 : 0, cpa1 = ad1? sp1/ad1 : 0;
-  var spEff = cpa0? (sp1-sp0)/cpa0 : 0;
-  var cpaEff = cpa0? (ad1 - sp1/cpa0) : 0;
-  var natFlow0 = t0-cl0, natFlow1 = t1-cl1;
 
-  function f1(x){ return (x>=0?'+':'') + x.toFixed(1); }
-  function pctOf(x, base){ return base? (x/base*100) : 0; }
-  function bar(x, base, color){
-    var w = Math.min(100, Math.abs(pctOf(x, base)));
-    return '<span class="bar" style="width:' + w.toFixed(0) + 'px;background:' + color + '"></span>';
-  }
-  function row(label, v0, v1, eff, base, cls, rawPct){
-    var p = rawPct!==undefined ? rawPct : pctOf(eff, base);
-    var barw = Math.min(60, Math.abs(p)*0.55);
-    return '<tr><td>' + label + '</td><td class="n">' + v0 + ' → ' + v1 + '</td>' +
-      '<td class="n ' + cls + '">' + f1(eff) + '</td>' +
-      '<td class="n ' + cls + '">' + (p>=0?'+':'') + p.toFixed(1) + '%</td>' +
-      '<td><span class="bar" style="width:' + barw.toFixed(0) + 'px;background:' + (eff<0?'#e05b5b':'#2eab63') + '"></span></td></tr>';
-  }
-
-  var h = '<table><thead><tr><th>视角 / 因子</th><th style="text-align:right">上周 → 本周</th><th style="text-align:right">影响(单)</th><th style="text-align:right">占净降幅</th><th>占比</th></tr></thead><tbody>';
-  h += '<tr style="background:#fff8e1"><td><b>销量变化</b></td><td class="n"><b>' + q0 + ' → ' + q1 + '</b></td><td class="n ' + (dq<0?'neg':'pos') + '"><b>' + f1(dq) + '</b></td><td class="n"><b>100%</b></td><td></td></tr>';
-  h += '<tr><td colspan="5" class="sec" style="background:#f0f6ff;color:#1a3b6d">① 订单来源（互斥 · 合计 100%）</td></tr>';
-  h += row('　广告单', ad0, ad1, ad1-ad0, dq, ad1-ad0<0?'neg':'pos');
-  h += row('　自然单', n0, n1, n1-n0, dq, n1-n0<0?'neg':'pos');
-  h += '<tr><td colspan="5" class="sec">② 广告单 -' + Math.abs(ad0-ad1) + ' 内部（花费 vs CPA）</td></tr>';
-  h += row('　花费效 — 花费 ¥' + sp0.toFixed(0) + '→¥' + sp1.toFixed(0), '', '', spEff, dq, spEff<0?'neg':'pos');
-  h += row('　CPA 效 — CPA ¥' + cpa0.toFixed(2) + '→¥' + cpa1.toFixed(2), '', '', cpaEff, dq, cpaEff>0?'pos':'neg');
-  h += '<tr><td colspan="5" class="sec">③ 流量 × 转化（数学分解 · 正负抵消）</td></tr>';
-  h += row('　流量效 — 流量 ' + t0 + '→' + t1 + '（' + f1((t1/t0-1)*100) + '%）', '', '', flowEff, dq, flowEff<0?'neg':'pos');
-  h += row('　转化效 — 转化率 ' + cvr0.toFixed(2) + '%→' + cvr1.toFixed(2) + '%（' + f1(cvr1-cvr0) + 'pct）', '', '', convEff, dq, convEff>0?'pos':'neg');
-  h += '<tr><td colspan="5" class="sec">④ 流量 -' + Math.abs(t0-t1) + ' 内部（广告点击 vs 自然流量）</td></tr>';
-  h += row('　广告点击', cl0, cl1, cl1-cl0, t1-t0, cl1-cl0<0?'neg':'pos');
-  h += row('　自然流量', natFlow0, natFlow1, natFlow1-natFlow0, t1-t0, natFlow1-natFlow0<0?'neg':'pos');
-  h += '</tbody></table>';
-  document.getElementById('wowd-body').innerHTML = h;
-  }
-  if (document.readyState === 'complete') initWOWD();
-  else window.addEventListener('load', initWOWD);
-})();
-</script>
 
     <div class="concl" id="concl"></div>
   </div>
