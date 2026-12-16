@@ -259,7 +259,7 @@ h3[id],h4[id]{scroll-margin-top:24px;scroll-behavior:smooth}
 </div>
 <script>
 (function(){
-  var O = (typeof P!=='undefined' && P.overall) || null; if(!O) return;
+  var PP = window.__P__ || (typeof P!=='undefined' ? P : null); var O = PP && PP.overall ? PP.overall : null; if(!O) return;
   function pick(){
     if (O.sales_qty) return {q:O.sales_qty, tr:O.traffic, ad:O.ad_qty, nat:O.natural_qty, sp:O.ad_spend, cl:O.clicks};
     if (O.q) return {q:O.q, tr:O.tr, ad:O.adq, nat:O.nat, sp:O.sp, cl:O.cl};
