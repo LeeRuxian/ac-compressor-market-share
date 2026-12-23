@@ -617,7 +617,7 @@ const baseOpt = (series,legend,dual)=> ({
 const LABEL_TOP = {show:true,position:'top',fontSize:10,color:'#444'};
 const LABEL_IN = {show:true,position:'inside',fontSize:10,color:'#fff'};
 // 周环比标注
-const cmpTxt = (name,arr,unit='',ii=i,jj=j)=>{
+const cmpTxt = (name,arr,unit='',ii,jj)=>{ ii = (ii===undefined?arr.length-1:ii); jj = (jj===undefined?arr.length-2:jj);
   const c = chg(arr[ii],arr[jj]);
   const s = c===null? '' : (c>=0?'▲+':'▼')+Math.abs(c).toFixed(1)+'%';
   return `${name}：本周 ${num(arr[ii])}${unit} ${s}`;
